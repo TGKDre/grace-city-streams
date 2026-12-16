@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grace City Online | BLW Grace City Houston</title>
+<meta name="description" content="Watch BLW Grace City live from Houston. Sundays at 10:00 AM and Wednesdays at 7:00 PM Central, with service times, directions and ways to connect.">
+<meta name="theme-color" content="#0b0d12">
+<meta property="og:title" content="Grace City Online">
+<meta property="og:description" content="Watch BLW Grace City live from Houston. Sundays at 10:00 AM and Wednesdays at 7:00 PM Central.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preload" href="assets/fonts/erode-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/general-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Church",
+  "name": "BLW Grace City",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "11755 West Little York Road, Suite 201",
+    "addressLocality": "Houston",
+    "addressRegion": "TX",
+    "postalCode": "77041",
+    "addressCountry": "US"
+  },
+  "telephone": "+1-713-928-0999",
+  "email": "info@blwgracecity.org",
+  "url": "https://www.blwgracecity.org"
+}
+</script>
+<style>
+/* self-hosted fonts: Erode (display serif) and General Sans (text sans), both OFL via Fontshare */
+@font-face{font-family:'Erode';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/erode-400.woff2) format('woff2');}
+@font-face{font-family:'Erode';font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/erode-400-italic.woff2) format('woff2');}
+@font-face{font-family:'Erode';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/erode-500.woff2) format('woff2');}
+@font-face{font-family:'General Sans';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/general-sans-400.woff2) format('woff2');}
+@font-face{font-family:'General Sans';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/general-sans-500.woff2) format('woff2');}
+@font-face{font-family:'General Sans';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/general-sans-600.woff2) format('woff2');}
+
+:root{
+  --bg:#0b0d12;
+  --surface:#0f1117;
+  --surface-2:#13161e;
+  --ink:#f0eee6;
+  --muted:#9aa1ad;
+  --dim:#6f7783;
+  --gold:#d4a843;
+  --gold-2:#e6c377;
+  --line:rgba(240,238,230,.10);
+  --line-strong:rgba(240,238,230,.18);
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --serif:"Erode",Georgia,"Times New Roman",serif;
+  --sans:"General Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:17px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+}
+img{max-width:100%}
+a{color:inherit}
+::selection{background:rgba(212,168,67,.32);color:#fff}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--gold);color:#0b0d12;padding:12px 18px;z-index:100;border-radius:0 0 8px 0;font-size:14px}
+.skip:focus{left:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+section[id],main[id]{scroll-margin-top:78px}
+
+/* ---------- type helpers ---------- */
+.eyebrow{
+  margin:0;font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold);font-weight:500;
+}
+.sec-head{max-width:680px}
+.sec-h{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(2.5rem,5.2vw,4.4rem);line-height:.98;letter-spacing:-.015em;
+  margin:18px 0 0;text-wrap:balance;
+}
+.sec-h em{font-style:italic;color:var(--gold)}
+.sec-p{margin:22px 0 0;color:var(--muted);max-width:54ch;font-size:16.5px}
+.band{padding:120px 0}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  border-radius:999px;padding:15px 27px;font-size:15px;font-weight:500;line-height:1;
+  text-decoration:none;border:1px solid transparent;cursor:pointer;
+  transition:transform 120ms var(--ease-out),background-color 180ms,border-color 180ms,color 180ms;
+}
+.btn:active{transform:scale(.97)}
+.btn.gold{background:var(--gold);color:#0b0d12}
+.btn.ghost{border-color:rgba(240,238,230,.30);background:rgba(11,13,18,.42);color:var(--ink)}
+.btn.sm{padding:11px 20px;font-size:14px}
+@media (hover:hover) and (pointer:fine){
+  .btn.gold:hover{background:var(--gold-2)}
+  .btn.ghost:hover{border-color:rgba(240,238,230,.46);background:rgba(255,255,255,.06)}
+}
+
+/* ---------- header ---------- */
+.site-head{
+  position:fixed;inset:0 0 auto 0;z-index:50;padding:22px 0;
+  border-bottom:1px solid transparent;
+  transition:padding 220ms var(--ease-out),background-color 220ms,border-color 220ms;
+}
+.site-head.scrolled{
+  padding:12px 0;background:rgba(11,13,18,.80);border-bottom-color:var(--line);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:inline-flex;align-items:center;text-decoration:none}
+.brand img{display:block;height:26px;width:auto;transition:height 220ms var(--ease-out)}
+.site-head.scrolled .brand img{height:22px}
+.nav{display:flex;gap:30px}
+.nav a{
+  color:var(--ink);opacity:.78;text-decoration:none;font-size:14px;letter-spacing:.01em;
+  transition:opacity 150ms;
+}
+@media (hover:hover) and (pointer:fine){ .nav a:hover{opacity:1} }
+
+/* ---------- hero ---------- */
+.site-hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero-media{position:absolute;inset:0;z-index:-2;background:#05060a}
+.hero-media img{
+  width:100%;height:100%;object-fit:cover;object-position:50% 55%;
+  transform:scale(1.09);animation:heroZoom 26s var(--ease-out) forwards;
+}
+@keyframes heroZoom{to{transform:scale(1)}}
+.hero-media::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(11,13,18,.95) 0%,rgba(11,13,18,.66) 38%,rgba(11,13,18,.14) 68%,rgba(11,13,18,0) 86%);
+}
+.hero-media::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(11,13,18,.62) 0%,rgba(11,13,18,.08) 24%,rgba(11,13,18,.40) 58%,rgba(11,13,18,.97) 100%);
+}
+.hero-inner{position:relative;width:100%;padding-top:160px;padding-bottom:92px}
+.hero-h{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(3.1rem,9.2vw,8.5rem);line-height:.92;letter-spacing:-.025em;
+  margin:26px 0 0;
+}
+.hero-h em{font-style:italic;color:var(--gold)}
+.rise{display:block;overflow:hidden;padding-bottom:.07em;margin-bottom:-.07em}
+.rise > span{display:block;transform:translateY(110%);animation:rise 1050ms var(--ease-out) var(--d,0ms) forwards}
+@keyframes rise{to{transform:translateY(0)}}
+.fade{opacity:0;transform:translateY(14px);animation:fadeUp 800ms var(--ease-out) var(--d,0ms) forwards}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+.hero-lede{
+  margin:34px 0 0;max-width:39ch;color:rgba(240,238,230,.82);text-wrap:pretty;
+  font-size:clamp(1.02rem,1.25vw,1.15rem);line-height:1.65;
+}
+.hero-cta{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap}
+.hero-next{
+  margin:22px 0 0;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(240,238,230,.62);
+}
+.hero-next b{color:var(--gold);font-weight:500}
+.hero-live{
+  display:none;margin-top:26px;align-items:center;gap:10px;
+  font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);
+}
+.hero-live.on{display:inline-flex}
+.hero-live .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:pulse 2s infinite}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(212,168,67,.55)}
+  70%{box-shadow:0 0 0 9px rgba(212,168,67,0)}
+  100%{box-shadow:0 0 0 0 rgba(212,168,67,0)}
+}
+.scroll-cue{
+  position:absolute;right:36px;bottom:40px;display:flex;flex-direction:column;align-items:center;gap:14px;
+  font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:rgba(240,238,230,.5);
+}
+.scroll-cue i{display:block;width:1px;height:54px;background:linear-gradient(180deg,rgba(240,238,230,.5),rgba(240,238,230,0));animation:cue 2.6s var(--ease-out) infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0);opacity:0}30%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+
+/* ---------- watch ---------- */
+.watch{padding:110px 0 80px}
+.player{
+  margin-top:46px;border:1px solid var(--line);border-radius:14px;background:var(--surface);
+  overflow:hidden;
+}
+.player-top{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px 20px;border-bottom:1px solid var(--line);
+}
+.status{
+  display:inline-flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:rgba(240,238,230,.74);
+}
+.status .dot{width:8px;height:8px;border-radius:50%;background:#586070;flex:none}
+.status.live{color:var(--gold)}
+.status.live .dot{background:var(--gold);animation:pulse 2s infinite}
+.stage{position:relative;aspect-ratio:16/9;background:#07080b;overflow:hidden}
+.stage iframe{
+  position:absolute;inset:0;width:100%;height:100%;border:0;
+  opacity:0;pointer-events:none;transition:opacity 320ms var(--ease-out);
+}
+.player[data-state="live"] .stage iframe{opacity:1;pointer-events:auto}
+.poster{
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  padding:clamp(24px,5.4vw,68px);
+  background:linear-gradient(135deg,rgba(212,168,67,.06),rgba(11,13,18,0) 52%);
+  transition:opacity 260ms var(--ease-out);
+}
+.player[data-state="live"] .poster{opacity:0;pointer-events:none}
+.poster-title{
+  font-family:var(--serif);font-weight:400;font-size:clamp(1.75rem,3.5vw,3rem);
+  line-height:1.04;letter-spacing:-.01em;margin:16px 0 0;max-width:21ch;text-wrap:balance;
+}
+.poster-p{color:var(--muted);margin:16px 0 26px;max-width:46ch;font-size:15px;position:relative;z-index:1}
+.poster > *{position:relative;z-index:1}
+.poster-mark{
+  position:absolute;right:-3%;top:50%;transform:translateY(-50%);
+  height:118%;width:auto;opacity:.06;z-index:0;pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);
+  mask-image:linear-gradient(90deg,transparent,#000 45%);
+}
+.player-bottom{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  padding:16px 20px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);
+}
+.player-bottom strong{color:var(--ink);font-weight:500}
+.count{font-variant-numeric:tabular-nums;color:var(--gold);letter-spacing:.02em;white-space:nowrap}
+.pb-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pb-right{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.fallback{font-size:13px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-strong);transition:color 150ms,border-color 150ms}
+.fallback[hidden]{display:none}
+@media (hover:hover) and (pointer:fine){.fallback:hover{color:var(--ink);border-color:var(--gold)}}
+.pb-left .sep{width:1px;height:14px;background:rgba(240,238,230,.30)}
+
+/* ---------- ribbon ---------- */
+.ribbon{
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:16px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+}
+.ribbon:hover .ribbon-track{animation-play-state:paused}
+.ribbon-track{display:flex;width:max-content;animation:marquee 44s linear infinite}
+.ribbon-track span{
+  font-family:var(--serif);font-style:italic;font-size:1.3rem;white-space:nowrap;
+  color:rgba(240,238,230,.64);padding:0 26px;display:inline-flex;align-items:center;gap:26px;
+}
+.ribbon-track span::after{content:"";width:5px;height:5px;border-radius:50%;background:rgba(212,168,67,.55);display:inline-block}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ---------- week ---------- */
+.week{padding:112px 0 96px}
+.slots{list-style:none;margin:52px 0 0;padding:0;border-top:1px solid var(--line)}
+.slot{
+  display:grid;grid-template-columns:44px minmax(172px,218px) 1fr auto;gap:24px;align-items:start;
+  padding:26px 0;border-bottom:1px solid var(--line);
+  transition:border-color 220ms var(--ease-out);
+}
+.slot .num{font-size:12px;letter-spacing:.16em;color:#8b93a0;padding-top:5px;font-variant-numeric:tabular-nums}
+.slot .day{display:block;font-size:11.5px;letter-spacing:.20em;text-transform:uppercase;color:var(--gold)}
+.slot .time{display:block;font-family:var(--serif);font-size:clamp(1.9rem,2.7vw,2.6rem);line-height:1;margin-top:8px;letter-spacing:-.01em}
+.slot h3{font-family:var(--serif);font-weight:400;font-size:1.62rem;line-height:1.12;margin:0}
+.slot p{margin:7px 0 0;color:var(--muted);font-size:14.5px;max-width:52ch}
+.tag{
+  font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;border:1px solid rgba(240,238,230,.26);
+  border-radius:999px;padding:8px 12px;white-space:nowrap;color:rgba(240,238,230,.88);margin-top:2px;
+}
+.tag.live{border-color:rgba(212,168,67,.42);color:var(--gold)}
+
+/* ---------- about ---------- */
+.about{padding:0 0 112px}
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(36px,6vw,78px);align-items:center}
+.about-quote{
+  font-family:var(--serif);font-weight:400;font-size:clamp(2.05rem,3.7vw,3.15rem);
+  line-height:1.06;letter-spacing:-.012em;margin:18px 0 0;text-wrap:balance;
+}
+.about-quote em{font-style:italic;color:var(--gold)}
+.about-p{color:var(--muted);margin:24px 0 0;max-width:47ch}
+.text-link{
+  display:inline-block;margin-top:26px;color:var(--ink);text-decoration:none;
+  font-size:15px;border-bottom:1px solid var(--line-strong);padding-bottom:3px;
+  transition:border-color 170ms,color 170ms;
+}
+@media (hover:hover) and (pointer:fine){ .text-link:hover{border-color:var(--gold);color:var(--gold-2)} }
+.about-img{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.about-img img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+
+/* ---------- visit ---------- */
+.visit{padding:0 0 118px}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,78px);margin-top:46px}
+.visit-block h3{font-family:var(--serif);font-weight:400;font-size:1.6rem;margin:0 0 14px}
+.visit-block address{font-style:normal;font-size:1.06rem;line-height:1.75;color:var(--ink)}
+.visit-block .btn{margin-top:26px}
+.kv{list-style:none;margin:0;padding:0;display:grid;gap:14px;font-size:15px;color:rgba(240,238,230,.88)}
+.kv .k{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.kv a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line-strong);transition:border-color 170ms,color 170ms}
+@media (hover:hover) and (pointer:fine){ .kv a:hover{border-color:var(--gold);color:var(--gold-2)} }
+
+/* ---------- footer ---------- */
+.site-foot{border-top:1px solid var(--line);padding:58px 0 46px}
+.foot-grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-start}
+.foot-brand img{display:block;height:24px;width:auto}
+.foot-addr{color:var(--muted);font-size:14px;margin:18px 0 0;line-height:1.7;max-width:38ch}
+.socials{display:flex;gap:24px;flex-wrap:wrap;font-size:14px;margin-top:4px}
+.socials a{color:var(--ink);opacity:.82;text-decoration:none;transition:opacity 150ms,color 150ms}
+@media (hover:hover) and (pointer:fine){ .socials a:hover{opacity:1;color:var(--gold-2)} }
+.foot-note{
+  margin-top:46px;padding-top:22px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  color:var(--dim);font-size:12.5px;
+}
+
+/* ---------- reveal ---------- */
+.reveal{
+  opacity:0;transform:translateY(20px);
+  transition:opacity 620ms var(--ease-out) var(--rd,0ms),transform 620ms var(--ease-out) var(--rd,0ms);
+}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  .about-grid,.visit-grid{grid-template-columns:1fr;gap:42px}
+  .about-img{order:-1}
+  .nav{display:none}
+  .scroll-cue{display:none}
+}
+@media (max-width:720px){
+  .band{padding:88px 0}
+  .watch{padding:88px 0 60px}
+  .week{padding:88px 0 72px}
+  .slot{grid-template-columns:1fr;gap:10px}
+  .slot .num{display:none}
+  .slot .tag{justify-self:start;margin-top:6px}
+  .hero-inner{padding-top:150px;padding-bottom:72px}
+  .player-bottom{flex-direction:column;align-items:flex-start;gap:8px}
+  .pb-left .sep{display:none}
+  .player[data-state="off"] .stage{aspect-ratio:auto}
+  .player[data-state="off"] .poster{position:relative;inset:auto;padding:30px 22px 32px}
+  .poster-mark{height:104%;right:-14%;opacity:.05}
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero-media img{animation:none;transform:none}
+  .rise > span{animation:none;transform:none}
+  .fade{animation:none;opacity:1;transform:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  .ribbon-track{animation:none}
+  .hero-live .dot,.status.live .dot{animation:none}
+  .scroll-cue i{animation:none}
+  .btn,.slot,.text-link,.kv a{transition:none}
+}
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}.fade{opacity:1;transform:none}.rise>span{transform:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#watch">Skip to the stream</a>
+
+<header class="site-head" id="head">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="BLW Grace City, home">
+      <img src="assets/logo.png" alt="BLW Grace City" width="104" height="26">
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#week">Our week</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="btn gold sm" href="#watch">Watch live</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="site-hero" aria-labelledby="hero-title">
+    <div class="hero-media" aria-hidden="true">
+      <img src="assets/hero.jpg" alt="" width="1920" height="1200" fetchpriority="high">
+    </div>
+    <div class="wrap hero-inner">
+      <p class="eyebrow fade" style="--d:40ms">Grace City Online &middot; Houston</p>
+      <h1 class="hero-h" id="hero-title">
+        <span class="rise"><span style="--d:90ms">The Word,</span></span>
+        <span class="rise"><span style="--d:190ms"><em>alive</em></span></span>
+        <span class="rise"><span style="--d:290ms">in every city.</span></span>
+      </h1>
+      <p class="hero-lede fade" style="--d:460ms">We stream live from Houston every Sunday at 10:00 AM and every Wednesday at 7:00 PM, Central. Wherever you are watching from, the room is yours.</p>
+      <div class="hero-cta fade" style="--d:560ms">
+        <a class="btn gold" href="#watch">Watch the stream</a>
+        <a class="btn ghost" href="#visit">Plan a visit</a>
+      </div>
+      <p class="hero-next fade" id="heroNext" style="--d:640ms"></p>
+      <p class="hero-live" id="heroLive" aria-hidden="true"><i class="dot"></i> We are live right now</p>
+    </div>
+    <div class="scroll-cue" aria-hidden="true">Scroll<i></i></div>
+  </section>
+
+  <section class="watch" id="watch" aria-labelledby="watch-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Watch online</p>
+        <h2 class="sec-h" id="watch-title">This is where we <em>go live</em>.</h2>
+        <p class="sec-p">While we are on air the player switches to the live stream on its own. Between services this is where the next one lands, so nobody has to hunt for a link.</p>
+      </div>
+
+      <div class="player reveal" id="player" data-state="off" style="--rd:80ms">
+        <div class="player-top">
+          <span class="eyebrow">Grace City Live</span>
+          <span class="status" id="status"><i class="dot" aria-hidden="true"></i><span id="statusText">Checking</span></span>
+        </div>
+
+        <div class="stage">
+          <iframe id="yt" title="BLW Grace City live stream" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <div class="poster" id="poster">
+            <img class="poster-mark" src="assets/emblem.png" alt="" aria-hidden="true">
+            <p class="eyebrow">The stream is off right now</p>
+            <p class="poster-title" id="posterTitle">Our next service is Sunday at 10:00 AM</p>
+            <p class="poster-p">Sundays at 10:00 AM and Wednesdays at 7:00 PM, Central. Follow the channel and YouTube will tell you the moment we go live.</p>
+            <a class="btn ghost sm" id="ytLink" href="https://www.youtube.com/@blwgracecityhouston" target="_blank" rel="noopener">Visit our YouTube channel</a>
+          </div>
+        </div>
+
+        <div class="player-bottom">
+          <div class="pb-left">
+            <span class="eyebrow">Next up</span>
+            <strong id="nextName">Sunday Service</strong>
+            <span class="sep" aria-hidden="true"></span>
+            <span id="nextWhen">Sunday, 10:00 AM</span>
+          </div>
+          <span class="pb-right">
+            <a class="fallback" id="liveFallback" href="https://www.youtube.com/@blwgracecityhouston" target="_blank" rel="noopener" hidden>Trouble viewing? Open on YouTube</a>
+            <span class="count" id="count"></span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ribbon" aria-hidden="true">
+    <div class="ribbon-track" id="ribbonTrack">
+      <span>Sundays at 10:00 AM</span><span>Wednesdays at 7:00 PM</span><span>Houston, Texas</span><span>One church, many cities</span><span>Sundays at 10:00 AM</span><span>Wednesdays at 7:00 PM</span><span>Houston, Texas</span><span>One church, many cities</span>
+    </div>
+  </div>
+
+  <section class="week" id="week" aria-labelledby="week-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Our week</p>
+        <h2 class="sec-h" id="week-title">Where we gather, <em>every week</em>.</h2>
+        <p class="sec-p">All times are Central. Every gathering marked live is streamed right here.</p>
+      </div>
+
+      <ol class="slots">
+        <li class="slot reveal">
+          <span class="num">01</span>
+          <div class="when"><span class="day">Sunday</span><span class="time">10:00 AM</span></div>
+          <div class="what"><h3>Sunday Service</h3><p>Worship, the Word and prayer. Doors open at 9:00 AM.</p></div>
+          <span class="tag live">In person + Live</span>
+        </li>
+        <li class="slot reveal" style="--rd:50ms">
+          <span class="num">02</span>
+          <div class="when"><span class="day">Sunday</span><span class="time">8:00 PM</span></div>
+          <div class="what"><h3>Unending Praise</h3><p>An evening of worship to close the Lord&rsquo;s day.</p></div>
+          <span class="tag live">Live online</span>
+        </li>
+        <li class="slot reveal" style="--rd:100ms">
+          <span class="num">03</span>
+          <div class="when"><span class="day">Tuesday</span><span class="time">5:00 PM</span></div>
+          <div class="what"><h3>Pray-A-Thon</h3><p>Prayer together, from wherever you are.</p></div>
+          <span class="tag live">Live online</span>
+        </li>
+        <li class="slot reveal" style="--rd:150ms">
+          <span class="num">04</span>
+          <div class="when"><span class="day">Wednesday</span><span class="time">7:00 PM</span></div>
+          <div class="what"><h3>Midweek Service</h3><p>Word and prayer with the Wednesday family.</p></div>
+          <span class="tag live">In person + Live</span>
+        </li>
+        <li class="slot reveal" style="--rd:200ms">
+          <span class="num">05</span>
+          <div class="when"><span class="day">Friday</span><span class="time">10:00 PM</span></div>
+          <div class="what"><h3>Prayer Service</h3><p>A quiet night set apart for prayer in the room.</p></div>
+          <span class="tag">In person</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="about" aria-labelledby="about-title">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <p class="eyebrow">Who we are</p>
+        <h2 class="about-quote" id="about-title">A house of grace in Houston, <em>reaching and equipping</em> tomorrow&rsquo;s leaders.</h2>
+        <p class="about-p">Grace City is a LoveWorld Campus Ministry family, part of the Believers&rsquo; LoveWorld Nation. We gather around the Word, we pray for one another, and we make room for whoever walks in next. Sunday is the front door; the rest of the week is the house.</p>
+        <a class="text-link" href="https://www.blwgracecity.org/about-us" target="_blank" rel="noopener">About BLW Grace City</a>
+      </div>
+      <div class="about-img reveal" style="--rd:90ms">
+        <img src="assets/bible.jpg" alt="Hands resting on an open Bible on a wooden table" width="1600" height="1000" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Visit</p>
+        <h2 class="sec-h" id="visit-title">Find us in <em>Houston</em>.</h2>
+      </div>
+      <div class="visit-grid">
+        <div class="visit-block reveal">
+          <h3>The house</h3>
+          <address>
+            BLW Grace City<br>
+            11755 West Little York Road, Suite 201<br>
+            Houston, Texas 77041
+          </address>
+          <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=11755+West+Little+York+Road+Suite+201+Houston+TX+77041" target="_blank" rel="noopener">Get directions</a>
+        </div>
+        <div class="visit-block reveal" style="--rd:90ms">
+          <h3>Say hello</h3>
+          <ul class="kv">
+            <li><span class="k">Phone</span><a href="tel:+17139280999">+1 (713) 928-0999</a></li>
+            <li><span class="k">Email</span><a href="mailto:info@blwgracecity.org">info@blwgracecity.org</a></li>
+            <li><span class="k">Sunday</span>Doors open at 9:00 AM. Service starts at 10:00 AM.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="assets/logo.png" alt="BLW Grace City" width="96" height="24">
+        <p class="foot-addr">BLW Grace City<br>11755 West Little York Road, Suite 201<br>Houston, Texas 77041</p>
+      </div>
+      <div class="socials" aria-label="Social links">
+        <a href="https://www.youtube.com/@blwgracecity" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.instagram.com/gracecityusa" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@blwgracecity" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://x.com/blwgracecity" target="_blank" rel="noopener">X</a>
+        <a href="https://kingschat.online/user/blwusaregion2" target="_blank" rel="noopener">KingsChat</a>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>&copy; <span id="year">2026</span> BLW Grace City. All rights reserved.</span>
+      <span>Streamed from Houston, Texas</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ------------------------------------------------------------------
+     CONFIG. Edit these three things to repoint the page.
+     channelId   the YouTube channel whose live stream the player embeds
+     channelUrl  the public channel page linked from the off air poster
+     services    weekly gatherings, local time (America/Chicago)
+     ------------------------------------------------------------------ */
+  var CONFIG = {
+    channelId: "UCMXVgfXsgfKIQF0YufP0t9w",
+    channelUrl: "https://www.youtube.com/@blwgracecityhouston",
+    tz: "America/Chicago",
+    services: [
+      { dow: 0, h: 10, mi: 0,  mins: 120, name: "Sunday Service",  live: true  },
+      { dow: 0, h: 20, mi: 0,  mins: 120, name: "Unending Praise", live: true  },
+      { dow: 2, h: 17, mi: 0,  mins: 90,  name: "Pray-A-Thon",     live: true  },
+      { dow: 3, h: 19, mi: 0,  mins: 105, name: "Midweek Service", live: true  },
+      { dow: 5, h: 22, mi: 0,  mins: 120, name: "Prayer Service", live: false }
+    ]
+  };
+
+  var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var WD = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+
+  var params = new URLSearchParams(location.search);
+  if (params.get("channel")) CONFIG.channelId = params.get("channel");
+  var overrideVideo = params.get("video") || "";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var el = {
+    player: $("player"), iframe: $("yt"), status: $("status"), statusText: $("statusText"),
+    posterTitle: $("posterTitle"), nextName: $("nextName"), nextWhen: $("nextWhen"),
+    count: $("count"), heroLive: $("heroLive"), heroNext: $("heroNext"), head: $("head"), year: $("year"),
+    liveFallback: $("liveFallback"),
+    ytLink: $("ytLink"), ribbon: $("ribbonTrack")
+  };
+  if (el.year) el.year.textContent = String(new Date().getFullYear());
+  if (el.ytLink) el.ytLink.href = CONFIG.channelUrl;
+  if (el.liveFallback) el.liveFallback.href = CONFIG.channelUrl;
+
+  /* ---------- timezone helpers (no libs) ---------- */
+  var dtf = new Intl.DateTimeFormat("en-US", {
+    timeZone: CONFIG.tz, hourCycle: "h23", weekday: "short",
+    year: "numeric", month: "numeric", day: "numeric",
+    hour: "numeric", minute: "numeric", second: "numeric"
+  });
+
+  function parts(d) {
+    var o = {};
+    dtf.formatToParts(d).forEach(function (p) { if (p.type !== "literal") o[p.type] = p.value; });
+    return { y: +o.year, mo: +o.month, d: +o.day, h: +o.hour % 24, mi: +o.minute, s: +o.second, wd: o.weekday };
+  }
+  function offsetMs(d) {
+    var p = parts(d);
+    return Date.UTC(p.y, p.mo - 1, p.d, p.h, p.mi, p.s) - (d.getTime() - d.getMilliseconds());
+  }
+  function wallToUtc(y, mo, d, h, mi) {
+    var g = Date.UTC(y, mo - 1, d, h, mi, 0);
+    var t = g - offsetMs(new Date(g));
+    t = g - offsetMs(new Date(t));
+    return new Date(t);
+  }
+
+  function occurrences(from, days) {
+    var p = parts(from), out = [];
+    for (var i = 0; i <= days; i++) {
+      var q = parts(new Date(Date.UTC(p.y, p.mo - 1, p.d + i, 12, 0, 0)));
+      var dow = WD[q.wd];
+      CONFIG.services.forEach(function (s) {
+        if (s.dow === dow) out.push({ svc: s, start: wallToUtc(q.y, q.mo, q.d, s.h, s.mi), y: q.y, mo: q.mo, d: q.d });
+      });
+    }
+    return out;
+  }
+
+  function fmtTime(h, mi) {
+    var ap = h >= 12 ? "PM" : "AM", hh = h % 12; if (hh === 0) hh = 12;
+    return hh + ":" + (mi < 10 ? "0" + mi : mi) + "\u00A0" + ap;
+  }
+  function sameDay(a, b) { return a.y === b.y && a.mo === b.mo && a.d === b.d; }
+  function dayLabel(o, nowP) {
+    if (sameDay(o, nowP)) return "today";
+    var t = new Date(Date.UTC(nowP.y, nowP.mo - 1, nowP.d + 1, 12));
+    if (sameDay(o, parts(t))) return "tomorrow";
+    return DAYS[o.svc.dow];
+  }
+  function fmtDiff(ms) {
+    var m = Math.round(ms / 60000);
+    if (m < 1) return "any moment";
+    if (m < 60) return m + "m";
+    var h = Math.floor(m / 60), mm = m % 60;
+    if (h < 24) return h + "h" + (mm ? " " + mm + "m" : "");
+    var d = Math.floor(h / 24), hh = h % 24;
+    return d + "d" + (hh ? " " + hh + "h" : "");
+  }
+
+  var liveUrl = function () {
+    return "https://www.youtube.com/embed/live_stream?channel=" + encodeURIComponent(CONFIG.channelId) + "&autoplay=1&rel=0";
+  };
+
+  function setState(state, text) {
+    el.player.setAttribute("data-state", state);
+    el.status.classList.toggle("live", state === "live");
+    el.statusText.textContent = text;
+    if (el.heroLive) el.heroLive.classList.toggle("on", state === "live" && !overrideVideo);
+  }
+
+  function update() {
+    var now = new Date();
+
+    if (overrideVideo) {
+      if (el.iframe.getAttribute("src") !== "https://www.youtube.com/embed/" + encodeURIComponent(overrideVideo) + "?autoplay=1&rel=0") {
+        el.iframe.src = "https://www.youtube.com/embed/" + encodeURIComponent(overrideVideo) + "?autoplay=1&rel=0";
+      }
+      setState("live", "Preview stream");
+      if (el.liveFallback) el.liveFallback.hidden = false;
+      el.count.textContent = "";
+      return;
+    }
+
+    var occ = occurrences(new Date(now.getTime() - 86400000), 9);
+    var live = null;
+    occ.forEach(function (o) {
+      if (!o.svc.live) return;
+      var s = o.start.getTime();
+      if (now.getTime() >= s - 5 * 60000 && now.getTime() <= s + o.svc.mins * 60000) live = o;
+    });
+
+    var upcoming = occ.filter(function (o) { return o.svc.live && o.start.getTime() > now.getTime(); })
+      .sort(function (a, b) { return a.start - b.start; });
+    var next = upcoming[0] || null;
+    var nowP = parts(now);
+
+    if (live) {
+      if (!el.iframe.getAttribute("src")) el.iframe.src = liveUrl();
+      setState("live", "Live now");
+      if (el.liveFallback) el.liveFallback.hidden = false;
+      var started = Math.max(0, Math.round((now.getTime() - live.start.getTime()) / 60000));
+      if (el.heroNext) el.heroNext.style.display = "none";
+      el.nextName.textContent = live.svc.name;
+      el.nextWhen.textContent = "Live now";
+      el.count.textContent = started > 4 ? "started " + started + "m ago" : "just started";
+    } else {
+      setState("off", "Off air");
+      if (el.liveFallback) el.liveFallback.hidden = true;
+      if (el.iframe.getAttribute("src")) el.iframe.removeAttribute("src");
+      if (next) {
+        el.posterTitle.textContent = "Our next stream is " + dayLabel(next, nowP) + " at " + fmtTime(next.svc.h, next.svc.mi);
+        el.nextName.textContent = next.svc.name;
+        el.nextWhen.textContent = (dayLabel(next, nowP) === "today" || dayLabel(next, nowP) === "tomorrow" ? dayLabel(next, nowP).charAt(0).toUpperCase() + dayLabel(next, nowP).slice(1) : dayLabel(next, nowP)) + ", " + fmtTime(next.svc.h, next.svc.mi);
+        el.count.textContent = "starts in " + fmtDiff(next.start.getTime() - now.getTime());
+        if (el.heroNext) {
+          var dl = dayLabel(next, nowP);
+          var whenHero = dl === "today" ? "Today" : dl === "tomorrow" ? "Tomorrow" : DAYS[next.svc.dow];
+          el.heroNext.innerHTML = "Next live: <b>" + whenHero + " at " + fmtTime(next.svc.h, next.svc.mi) + " CT</b>";
+        }
+      } else {
+        el.count.textContent = "";
+      }
+    }
+  }
+
+  /* ---------- header on scroll ---------- */
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      el.head.classList.toggle("scrolled", window.scrollY > 40);
+      ticking = false;
+    });
+  }, { passive: true });
+  el.head.classList.toggle("scrolled", window.scrollY > 40);
+
+  /* ---------- reveal on scroll ---------- */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    revealEls.forEach(function (n) { io.observe(n); });
+  } else {
+    revealEls.forEach(function (n) { n.classList.add("in"); });
+  }
+
+  /* ---------- tick ---------- */
+  update();
+  setInterval(update, 20000);
+})();
+</script>
+</body>
+</html>
