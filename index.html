@@ -205,19 +205,21 @@ section[id],main[id]{scroll-margin-top:78px}
   position:absolute;inset:0;width:100%;height:100%;border:0;
   opacity:0;pointer-events:none;transition:opacity 320ms var(--ease-out);
 }
-.player[data-state="live"] .stage iframe{opacity:1;pointer-events:auto}
+.player[data-state="play"] .stage iframe{opacity:1;pointer-events:auto}
 .poster{
   position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
   padding:clamp(24px,5.4vw,68px);
   background:linear-gradient(135deg,rgba(212,168,67,.06),rgba(11,13,18,0) 52%);
   transition:opacity 260ms var(--ease-out);
 }
-.player[data-state="live"] .poster{opacity:0;pointer-events:none}
+.player[data-state="play"] .poster{opacity:0;pointer-events:none}
 .poster-title{
   font-family:var(--serif);font-weight:400;font-size:clamp(1.75rem,3.5vw,3rem);
   line-height:1.04;letter-spacing:-.01em;margin:16px 0 0;max-width:21ch;text-wrap:balance;
 }
 .poster-p{color:var(--muted);margin:16px 0 26px;max-width:46ch;font-size:15px;position:relative;z-index:1}
+.btn.play{padding:15px 26px 15px 22px}
+.btn.play svg{width:15px;height:15px;flex:none;display:block}
 .poster > *{position:relative;z-index:1}
 .poster-mark{
   position:absolute;right:-3%;top:50%;transform:translateY(-50%);
@@ -233,9 +235,7 @@ section[id],main[id]{scroll-margin-top:78px}
 .count{font-variant-numeric:tabular-nums;color:var(--gold);letter-spacing:.02em;white-space:nowrap}
 .pb-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .pb-right{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.fallback{font-size:13px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-strong);transition:color 150ms,border-color 150ms}
-.fallback[hidden]{display:none}
-@media (hover:hover) and (pointer:fine){.fallback:hover{color:var(--ink);border-color:var(--gold)}}
+
 .pb-left .sep{width:1px;height:14px;background:rgba(240,238,230,.30)}
 
 /* ---------- ribbon ---------- */
@@ -371,7 +371,7 @@ section[id],main[id]{scroll-margin-top:78px}
       <a href="#week">Our week</a>
       <a href="#visit">Visit</a>
     </nav>
-    <a class="btn gold sm" href="#watch">Watch live</a>
+    <a class="btn gold sm" id="navWatch" href="#watch">Watch live</a>
   </div>
 </header>
 
@@ -419,8 +419,11 @@ section[id],main[id]{scroll-margin-top:78px}
             <img class="poster-mark" src="assets/emblem.png" alt="" aria-hidden="true">
             <p class="eyebrow">The stream is off right now</p>
             <p class="poster-title" id="posterTitle">Our next service is Sunday at 10:00 AM</p>
-            <p class="poster-p">Sundays at 10:00 AM and Wednesdays at 7:00 PM, Central. Follow the channel and YouTube will tell you the moment we go live.</p>
-            <a class="btn ghost sm" id="ytLink" href="https://www.youtube.com/@blwgracecityhouston" target="_blank" rel="noopener">Visit our YouTube channel</a>
+            <p class="poster-p">Sundays at 10:00 AM and Wednesdays at 7:00 PM, Central. Until the next one, our latest message plays right here.</p>
+            <button class="btn gold play" id="playBtn" type="button">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4a.6.6 0 0 0 .92.5l10.2-6.2a.6.6 0 0 0 0-1L3.92 1.3A.6.6 0 0 0 3 1.8Z" fill="currentColor"/></svg>
+              <span id="playLabel">Play latest message</span>
+            </button>
           </div>
         </div>
 
@@ -432,7 +435,6 @@ section[id],main[id]{scroll-margin-top:78px}
             <span id="nextWhen">Sunday, 10:00 AM</span>
           </div>
           <span class="pb-right">
-            <a class="fallback" id="liveFallback" href="https://www.youtube.com/@blwgracecityhouston" target="_blank" rel="noopener" hidden>Trouble viewing? Open on YouTube</a>
             <span class="count" id="count"></span>
           </span>
         </div>
@@ -589,12 +591,10 @@ section[id],main[id]{scroll-margin-top:78px}
     player: $("player"), iframe: $("yt"), status: $("status"), statusText: $("statusText"),
     posterTitle: $("posterTitle"), nextName: $("nextName"), nextWhen: $("nextWhen"),
     count: $("count"), heroLive: $("heroLive"), heroNext: $("heroNext"), head: $("head"), year: $("year"),
-    liveFallback: $("liveFallback"),
-    ytLink: $("ytLink"), ribbon: $("ribbonTrack")
+    playBtn: $("playBtn"), playLabel: $("playLabel"), navWatch: $("navWatch"), ribbon: $("ribbonTrack")
   };
   if (el.year) el.year.textContent = String(new Date().getFullYear());
-  if (el.ytLink) el.ytLink.href = CONFIG.channelUrl;
-  if (el.liveFallback) el.liveFallback.href = CONFIG.channelUrl;
+  if (el.playBtn) el.playBtn.hidden = false;
 
   /* ---------- timezone helpers (no libs) ---------- */
   var dtf = new Intl.DateTimeFormat("en-US", {
@@ -655,13 +655,26 @@ section[id],main[id]{scroll-margin-top:78px}
   var liveUrl = function () {
     return "https://www.youtube.com/embed/live_stream?channel=" + encodeURIComponent(CONFIG.channelId) + "&autoplay=1&rel=0";
   };
+  // YouTube's uploads playlist for a channel is its id with UC swapped for UU.
+  var playlistUrl = function () {
+    return "https://www.youtube.com/embed/videoseries?list=UU" + encodeURIComponent(CONFIG.channelId.slice(2)) + "&autoplay=1&rel=0";
+  };
 
-  function setState(state, text) {
+  var playing = false;
+
+  function setState(state, text, isLive) {
     el.player.setAttribute("data-state", state);
-    el.status.classList.toggle("live", state === "live");
+    el.status.classList.toggle("live", !!isLive);
     el.statusText.textContent = text;
-    if (el.heroLive) el.heroLive.classList.toggle("on", state === "live" && !overrideVideo);
+    if (el.heroLive) el.heroLive.classList.toggle("on", !!isLive && !overrideVideo);
   }
+
+  function playLatest() {
+    playing = true;
+    el.iframe.src = playlistUrl();
+    setState("play", "Latest message", false);
+  }
+  if (el.playBtn) el.playBtn.addEventListener("click", playLatest);
 
   function update() {
     var now = new Date();
@@ -670,8 +683,7 @@ section[id],main[id]{scroll-margin-top:78px}
       if (el.iframe.getAttribute("src") !== "https://www.youtube.com/embed/" + encodeURIComponent(overrideVideo) + "?autoplay=1&rel=0") {
         el.iframe.src = "https://www.youtube.com/embed/" + encodeURIComponent(overrideVideo) + "?autoplay=1&rel=0";
       }
-      setState("live", "Preview stream");
-      if (el.liveFallback) el.liveFallback.hidden = false;
+      setState("play", "Preview stream", false);
       el.count.textContent = "";
       return;
     }
@@ -690,18 +702,16 @@ section[id],main[id]{scroll-margin-top:78px}
     var nowP = parts(now);
 
     if (live) {
-      if (!el.iframe.getAttribute("src")) el.iframe.src = liveUrl();
-      setState("live", "Live now");
-      if (el.liveFallback) el.liveFallback.hidden = false;
+      if (el.iframe.getAttribute("src") !== liveUrl()) el.iframe.src = liveUrl();
+      setState("play", "Live now", true);
+      if (el.navWatch) el.navWatch.textContent = "Watch live";
       var started = Math.max(0, Math.round((now.getTime() - live.start.getTime()) / 60000));
       if (el.heroNext) el.heroNext.style.display = "none";
       el.nextName.textContent = live.svc.name;
       el.nextWhen.textContent = "Live now";
       el.count.textContent = started > 4 ? "started " + started + "m ago" : "just started";
     } else {
-      setState("off", "Off air");
-      if (el.liveFallback) el.liveFallback.hidden = true;
-      if (el.iframe.getAttribute("src")) el.iframe.removeAttribute("src");
+      if (!playing && el.iframe.getAttribute("src")) el.iframe.removeAttribute("src");
       if (next) {
         el.posterTitle.textContent = "Our next stream is " + dayLabel(next, nowP) + " at " + fmtTime(next.svc.h, next.svc.mi);
         el.nextName.textContent = next.svc.name;
@@ -715,6 +725,12 @@ section[id],main[id]{scroll-margin-top:78px}
       } else {
         el.count.textContent = "";
       }
+      if (playing) {
+        setState("play", "Latest message", false);
+      } else {
+        setState("off", "Off air", false);
+      }
+      if (el.navWatch) el.navWatch.textContent = "Watch latest";
     }
   }
 
