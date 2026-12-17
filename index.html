@@ -6,6 +6,7 @@
 <title>Grace City Online | BLW Grace City Houston</title>
 <meta name="description" content="Watch BLW Grace City live from Houston. Sundays at 10:00 AM and Wednesdays at 7:00 PM Central, with service times, directions and ways to connect.">
 <meta name="theme-color" content="#0b0d12">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:title" content="Grace City Online">
 <meta property="og:description" content="Watch BLW Grace City live from Houston. Sundays at 10:00 AM and Wednesdays at 7:00 PM Central.">
 <meta property="og:type" content="website">
@@ -414,7 +415,7 @@ section[id],main[id]{scroll-margin-top:78px}
         </div>
 
         <div class="stage">
-          <iframe id="yt" title="BLW Grace City live stream" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <iframe id="yt" title="BLW Grace City live stream" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
           <div class="poster" id="poster">
             <img class="poster-mark" src="assets/emblem.png" alt="" aria-hidden="true">
             <p class="eyebrow">The stream is off right now</p>
@@ -652,12 +653,18 @@ section[id],main[id]{scroll-margin-top:78px}
     return d + "d" + (hh ? " " + hh + "h" : "");
   }
 
+  var ytParams = function () {
+    return "autoplay=1&rel=0&playsinline=1&origin=" + encodeURIComponent(location.origin);
+  };
   var liveUrl = function () {
-    return "https://www.youtube.com/embed/live_stream?channel=" + encodeURIComponent(CONFIG.channelId) + "&autoplay=1&rel=0";
+    return "https://www.youtube.com/embed/live_stream?channel=" + encodeURIComponent(CONFIG.channelId) + "&" + ytParams();
   };
   // YouTube's uploads playlist for a channel is its id with UC swapped for UU.
   var playlistUrl = function () {
-    return "https://www.youtube.com/embed/videoseries?list=UU" + encodeURIComponent(CONFIG.channelId.slice(2)) + "&autoplay=1&rel=0";
+    return "https://www.youtube.com/embed/videoseries?list=UU" + encodeURIComponent(CONFIG.channelId.slice(2)) + "&" + ytParams();
+  };
+  var videoUrl = function (id) {
+    return "https://www.youtube.com/embed/" + encodeURIComponent(id) + "?" + ytParams();
   };
 
   var playing = false;
@@ -680,8 +687,8 @@ section[id],main[id]{scroll-margin-top:78px}
     var now = new Date();
 
     if (overrideVideo) {
-      if (el.iframe.getAttribute("src") !== "https://www.youtube.com/embed/" + encodeURIComponent(overrideVideo) + "?autoplay=1&rel=0") {
-        el.iframe.src = "https://www.youtube.com/embed/" + encodeURIComponent(overrideVideo) + "?autoplay=1&rel=0";
+      if (el.iframe.getAttribute("src") !== videoUrl(overrideVideo)) {
+        el.iframe.src = videoUrl(overrideVideo);
       }
       setState("play", "Preview stream", false);
       el.count.textContent = "";
